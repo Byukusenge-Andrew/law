@@ -1,0 +1,19 @@
+# Exclude model directory and all GGUF weights
+model/
+*.gguf
+*.dll
+
+# Environment / secrets — NEVER commit
+.env
+*.exe
+*.db
+# Python
+venv/
+__pycache__/
+*.py[cod]
+
+# Common IDE files
+.vscode/
+.idea/
+.DS_Store
+llama-server.exe

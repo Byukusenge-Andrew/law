@@ -1,0 +1,40 @@
+{
+  "team_id": "your-team-id",
+  "domain": "corporate_enterprise",
+  "language_scope": [
+    "en",
+    "sw"
+  ],
+  "african_alpha_claim": true,
+  "budget_laptop_claim": true,
+  "submitter": {
+    "name": "your-name",
+    "email": "your-email@domain.com",
+    "github_handle": "your-github"
+  },
+  "cross_disciplinary_pairing": {
+    "discipline": "law",
+    "load_bearing": true,
+    "description": "Rights Navigator: A local, offline legal compliance and rights navigator using RAG to translate and interpret local labor laws and corporate registration guidelines for SMEs."
+  },
+  "test_prompts": [
+    {
+      "prompt_id": "tp_001",
+      "prompt": "What are the core labor rights and maximum working hour limits for employees under standard African regional guidelines?"
+    },
+    {
+      "prompt_id": "tp_002",
+      "prompt": "Provide a compliance checklist for a local SME seeking to register and operate a corporate entity, outlining essential tax and labor governance requirements."
+    }
+  ],
+  "model": {
+    "name": "rights-navigator-q4_k_m",
+    "runtime": "llama.cpp",
+    "quantization": "GGUF Q4_K_M",
+    "parameters_estimate": "3.3B",
+    "packaging": "binary_bundle"
+  },
+  "_runtime": {
+    "model_path": "model/rights-navigator-q4_k_m.gguf"
+  }
+}

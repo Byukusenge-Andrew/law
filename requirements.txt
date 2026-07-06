@@ -1,0 +1,22 @@
+# Local RAG Application & PDF Parsing Dependencies
+streamlit>=1.30.0
+requests>=2.31.0
+pypdf>=4.0.0
+python-dotenv>=1.0.0
+
+# Desktop Application
+customtkinter>=5.2.0
+llama-cpp-python>=0.2.0
+
+# Local Model Context Protocol (MCP) Dependencies
+mcp>=0.1.0
+
+# GPU Fine-Tuning Dependencies (Required on GPU instance for training)
+torch>=2.2.0
+transformers>=4.40.0
+peft>=0.10.0
+bitsandbytes>=0.43.0
+trl>=0.8.0
+accelerate>=0.29.0
+datasets>=2.18.0
+huggingface_hub>=0.22.0
