@@ -2,6 +2,7 @@
 ui/components/sidebar.py — Left navigation sidebar component.
 Handles: logo, jurisdiction filter, action buttons, model status.
 """
+# pyrefly: ignore [missing-import]
 import customtkinter as ctk
 from ui.theme import C, F, COUNTRY_FLAGS
 
