@@ -293,7 +293,7 @@ if st.session_state.messages and st.session_state.messages[-1]["role"] == "user"
     # Assemble contextual LLM Prompt
     context_str = ""
     if hits:
-        context_str = "\n".join([f"[Source: {h['source']}] {h['content']}" for h in hits])
+        context_str = "\n".join([f"[Source: {h['source']} — Country: {h.get('country', 'Global')}] {h['content']}" for h in hits])
     
     # Dynamic target language instruction based on active UI selections
     lang_inst = f"Summarize and respond in the language code '{selected_language}' if it is not 'All'." if selected_language != "All" else "Provide your final summary in English, and optionally a secondary summary in a local language (e.g. Swahili or Yoruba) if it helps context."

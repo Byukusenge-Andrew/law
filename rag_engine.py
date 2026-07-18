@@ -283,7 +283,7 @@ class BM25Retriever:
             if mode in ("bm25", "hybrid") and query_tokens:
                 placeholders = ",".join("?" for _ in query_tokens)
                 sql_bm25 = f"""
-                    SELECT term, chunk_id, freq, length, content, filepath
+                    SELECT term, chunk_id, freq, length, content, filepath, country, language
                     FROM term_freqs
                     JOIN chunks ON term_freqs.chunk_id = chunks.id
                     WHERE term IN ({placeholders}) {where_clause_str}
@@ -296,7 +296,7 @@ class BM25Retriever:
                 # Document frequencies
                 term_docs = {}
                 for row in matches:
-                    term, chunk_id, freq, length, content, filepath = row
+                    term, chunk_id, freq, length, content, filepath, country, language = row
                     term_docs.setdefault(term, set()).add(chunk_id)
                 
                 idfs = {}
@@ -305,7 +305,7 @@ class BM25Retriever:
                     idfs[term] = math.log((N - df + 0.5) / (df + 0.5) + 1.0)
 
                 for row in matches:
-                    term, chunk_id, freq, length, content, filepath = row
+                    term, chunk_id, freq, length, content, filepath, country, language = row
                     idf = idfs[term]
                     
                     tf_numerator = freq * (k1 + 1)
@@ -314,7 +314,7 @@ class BM25Retriever:
                     
                     score = idf * tf_adjusted
                     bm25_scores[chunk_id] = bm25_scores.get(chunk_id, 0.0) + score
-                    chunk_details[chunk_id] = (content, filepath)
+                    chunk_details[chunk_id] = (content, filepath, country, language)
 
             # ----------------------------------------------------
             # Dense Semantic Retrieval
@@ -324,18 +324,18 @@ class BM25Retriever:
                 if filter_clauses:
                     where_dense = " AND " + " AND ".join(filter_clauses)
                 
-                sql_dense = f"SELECT id, content, filepath, embedding FROM chunks WHERE embedding IS NOT NULL {where_dense}"
+                sql_dense = f"SELECT id, content, filepath, embedding, country, language FROM chunks WHERE embedding IS NOT NULL {where_dense}"
                 cursor.execute(sql_dense, filter_params)
                 rows = cursor.fetchall()
                 
                 if rows:
                     q_vector = self._normalize(self.model.encode(query))
-                    for chunk_id, content, filepath, emb_blob in rows:
+                    for chunk_id, content, filepath, emb_blob, country, language in rows:
                         chunk_vector = self._blob_to_vector(emb_blob)
                         if chunk_vector:
                             cos_sim = self._dot_product(q_vector, chunk_vector)
                             semantic_scores[chunk_id] = cos_sim
-                            chunk_details[chunk_id] = (content, filepath)
+                            chunk_details[chunk_id] = (content, filepath, country, language)
 
             # ----------------------------------------------------
             # Score Merging & Ranking
@@ -360,12 +360,14 @@ class BM25Retriever:
             
             results = []
             for chunk_id, score in sorted_chunks:
-                content, filepath = chunk_details[chunk_id]
+                content, filepath, country, language = chunk_details[chunk_id]
                 results.append({
                     "chunk_id": chunk_id,
                     "score": round(score, 4),
                     "content": content,
                     "source": os.path.basename(filepath),
+                    "country": country,
+                    "language": language
                 })
             return results
 

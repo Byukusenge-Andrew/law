@@ -72,7 +72,7 @@ def retrieve(query: str, top_k: int, country: str) -> list[dict]:
             continue
         filtered.append({
             "content": r["content"],
-            "country": country if country != "All" else "Global",
+            "country": r.get("country", country),
             "score":   r["score"]
         })
     return filtered
