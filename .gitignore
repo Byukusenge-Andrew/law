@@ -17,3 +17,4 @@ __pycache__/
 .idea/
 .DS_Store
 llama-server.exe
+scratch/termination_chunks.txt

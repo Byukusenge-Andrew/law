@@ -44,8 +44,8 @@ IF %ERRORLEVEL% EQU 0 (
     echo  Download it from:
     echo    https://github.com/ggml-org/llama.cpp/releases
     echo.
-    echo  Look for: llama-b*-bin-win-cpu-x64.zip  (CPU only)
-    echo       or   llama-b*-bin-win-cuda-*.zip    (NVIDIA GPU)
+    echo  Look for: llama-b*-bin-win-cpu-x64.zip  [CPU only]
+    echo       or   llama-b*-bin-win-cuda-*.zip    [NVIDIA GPU]
     echo.
     echo  Extract and place llama-server.exe in:
     echo    %CD%\

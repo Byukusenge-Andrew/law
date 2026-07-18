@@ -28,7 +28,7 @@ IF EXIST "%MODEL_PATH%" (
     echo [INFO] Skipping download.
 ) ELSE (
     echo [INFO] Model file NOT found.
-    echo [INFO] Downloading tiny-aya-global-q4_k_m.gguf (2.14 GB) from Hugging Face...
+    echo [INFO] Downloading tiny-aya-global-q4_k_m.gguf [2.14 GB] from Hugging Face...
     echo [INFO] This might take a few minutes depending on your internet speed.
     powershell -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri '%DOWNLOAD_URL%' -OutFile '%MODEL_PATH%' -UserAgent 'Mozilla/5.0'"
     if !ERRORLEVEL! NEQ 0 (

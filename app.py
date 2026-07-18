@@ -227,7 +227,7 @@ if st.sidebar.button("Scan and Index Documents"):
 
 st.sidebar.markdown("### ⚙️ Inference Settings")
 temperature = st.sidebar.slider("Temperature", min_value=0.0, max_value=1.0, value=0.1, step=0.05)
-max_tokens = st.sidebar.slider("Max Output Tokens", min_value=64, max_value=1024, value=512, step=32)
+max_tokens = st.sidebar.slider("Max Output Tokens", min_value=64, max_value=1024, value=768, step=32)
 
 # Main UI layout split
 col_chat, col_retrieval = st.columns([3, 2])
@@ -300,10 +300,17 @@ if st.session_state.messages and st.session_state.messages[-1]["role"] == "user"
 
     # Standard System instructions for containment (Cybersecurity)
     system_prompt = (
-        "You are Rights Navigator, a precise legal compliance assistant. "
-        "Your task is to answer the user query based ONLY on the provided legal contexts below. "
-        "If the context does not contain the answer, state that you do not know. "
-        "Do not invent facts or make up laws. Keep summaries concise. "
+        "You are Rights Navigator, a comprehensive and expert offline legal compliance assistant for Africa. "
+        "Your task is to provide detailed, concrete, and comprehensive answers to the user query "
+        "based ONLY on the provided legal contexts below. "
+        "Do NOT use short forms, brief summaries, or sentence fragments. Instead, write full, professional legal "
+        "explanations. Explain the background, the legal requirements, the application to the query, and the exact "
+        "legal consequences or procedures. "
+        "If the context does not contain information directly relevant to the question (for example, if the query is about "
+        "labour/termination rights but the context only contains company registration/shares/directors rules), "
+        "you MUST state: 'I don't have reliable information on this in my current knowledge base. My database currently covers: "
+        "Kenyan labour law, Nigerian labour/CAMA laws, and Rwandan companies/corporate laws.' "
+        "Do not invent facts or make up laws. "
         f"{lang_inst}\n\n"
         f"CONTEXT:\n{context_str}"
     )

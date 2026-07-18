@@ -45,7 +45,7 @@ IF %ERRORLEVEL% NEQ 0 (
 REM Install llama-cpp-python if missing (pre-built CPU wheel)
 "%PYTHON%" -c "import llama_cpp" 2>nul
 IF %ERRORLEVEL% NEQ 0 (
-    echo  Installing llama-cpp-python (CPU build, ~300 MB, one-time)...
+    echo  Installing llama-cpp-python [CPU build, ~300 MB, one-time]...
     "%PIP%" install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 )
 
