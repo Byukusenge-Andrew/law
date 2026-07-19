@@ -101,6 +101,7 @@ class RightsNavigatorApp(ctk.CTk):
         # State
         self.llm            = None
         self.is_generating  = False
+        self.cancel_generation = False
         self.country        = "All"
         self.chat_history   = []             # [{role, content}, …]
         self.export_log     = []             # (role, text, citations)
@@ -139,7 +140,7 @@ class RightsNavigatorApp(ctk.CTk):
         self.chat.grid(row=1, column=0, sticky="nsew")
 
         # Input bar
-        self.input_bar = InputBar(right, on_send=self._on_send)
+        self.input_bar = InputBar(right, on_send=self._on_send, on_stop=self._on_stop)
         self.input_bar.grid(row=2, column=0, sticky="ew")
 
         # Welcome message
@@ -264,8 +265,13 @@ class RightsNavigatorApp(ctk.CTk):
         self.export_log.append(("user", query, []))
         self.chat_history.append({"role": "user", "content": query})
         self.is_generating = True
+        self.cancel_generation = False
 
         threading.Thread(target=self._generate, args=(query,), daemon=True).start()
+
+    def _on_stop(self):
+        self.cancel_generation = True
+        self.chat.add_info_bubble("⏹ Generation stopped by user.")
 
     def _generate(self, query: str):
         # 1. RAG
@@ -300,36 +306,57 @@ class RightsNavigatorApp(ctk.CTk):
         ready.wait()
         lbl, col = result
 
-        # 4. POST to llama-server /completion
+        # 4. POST to llama-server /completion with stream: True
         payload = json.dumps({
             "prompt":         prompt,
             "n_predict":      self.settings["max_tokens"],
             "temperature":    self.settings["temperature"],
             "repeat_penalty": self.settings.get("repeat_penalty", 1.15),
             "stop":           ["<|END_OF_TURN_TOKEN|>", "<|START_OF_TURN_TOKEN|>"],
-            "stream":         False,
+            "stream":         True,
         }).encode()
         req = urllib.request.Request(
             SERVER_URL, data=payload,
             headers={"Content-Type": "application/json"},
         )
+        
+        full = ""
         try:
             with urllib.request.urlopen(req, timeout=120) as resp:
-                data = json.loads(resp.read().decode())
-            full = data["content"].strip()
-            # Strip Aya model special tokens that occasionally leak into output
-            for tok in ["<|END_OF_TURN_TOKEN|>", "<|START_OF_TURN_TOKEN|>",
-                        "<|CHATBOT_TOKEN|>", "<|USER_TOKEN|>", "<|SYSTEM_TOKEN|>"]:
-                full = full.replace(tok, "").strip()
+                while not self.cancel_generation:
+                    line = resp.readline()
+                    if not line:
+                        break
+                    line = line.strip()
+                    if line.startswith(b"data:"):
+                        try:
+                            data_json = json.loads(line[5:].decode("utf-8").strip())
+                            token = data_json.get("content", "")
+                            full += token
+                            # Strip Aya model special tokens that occasionally leak into output
+                            for tok in ["<|END_OF_TURN_TOKEN|>", "<|START_OF_TURN_TOKEN|>",
+                                        "<|CHATBOT_TOKEN|>", "<|USER_TOKEN|>", "<|SYSTEM_TOKEN|>"]:
+                                full = full.replace(tok, "")
+                            # Update the label text on the main thread in real-time
+                            self.after(0, lambda text_val=full.strip(): lbl.configure(text=text_val))
+                            if data_json.get("stop", False):
+                                break
+                        except Exception:
+                            pass
         except Exception as e:
-            full = f"❌ Server error: {e}"
+            if not self.cancel_generation:
+                full = f"❌ Server error: {e}"
+                self.after(0, lambda: lbl.configure(text=full))
+
+        if self.cancel_generation:
+            full = full.strip() + "\n\n⏹ [Generation stopped by user]"
+            self.after(0, lambda text_val=full: lbl.configure(text=text_val))
 
         # 5. Finalise
         self.chat_history.append({"role": "assistant", "content": full})
         self.export_log.append(("assistant", full, chunks))
 
         def finish():
-            lbl.configure(text=full)
             self.chat.append_citations(col, chunks)
             self.input_bar.set_enabled(True)
             self.input_bar.focus()

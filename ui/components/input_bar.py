@@ -12,9 +12,11 @@ class InputBar(ctk.CTkFrame):
     The caller owns clearing/disabling logic via public methods.
     """
 
-    def __init__(self, parent, on_send, **kwargs):
+    def __init__(self, parent, on_send, on_stop=None, **kwargs):
         super().__init__(parent, fg_color=C["panel"], corner_radius=0, **kwargs)
         self._on_send_cb = on_send
+        self._on_stop_cb = on_stop
+        self._is_generating = False
         self.grid_columnconfigure(0, weight=1)
         self._build()
 
@@ -71,6 +73,10 @@ class InputBar(ctk.CTkFrame):
         self._char_label.configure(text=f"{n} chars" if n else "")
 
     def _submit(self):
+        if self._is_generating:
+            if self._on_stop_cb:
+                self._on_stop_cb()
+            return
         text = self.get_text()
         if text:
             self._on_send_cb(text)
@@ -84,10 +90,11 @@ class InputBar(ctk.CTkFrame):
         self._char_label.configure(text="")
 
     def set_enabled(self, enabled: bool):
-        if enabled:
-            self._send_btn.configure(state="normal", text="▶", fg_color=C["accent"])
+        self._is_generating = not enabled
+        if self._is_generating:
+            self._send_btn.configure(state="normal", text="■", fg_color=C["red"], hover_color=C["red"])
         else:
-            self._send_btn.configure(state="disabled", text="…", fg_color=C["card"])
+            self._send_btn.configure(state="normal", text="▶", fg_color=C["accent"], hover_color=C["accent2"])
 
     def focus(self):
         self._textbox.focus_set()
