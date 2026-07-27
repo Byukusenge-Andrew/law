@@ -17,6 +17,10 @@ LEGISLATION_URLS = {
             {
                 "filename": "Employment_Act_2007.pdf",
                 "url": "https://cotu-kenya.org/wp-content/uploads/2017/07/EMPLOYMENT_ACT_2007.pdf"
+            },
+            {
+                "filename": "Companies_Act_2015.pdf",
+                "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/CompaniesAct2015.pdf"
             }
         ]
     },
@@ -28,7 +32,7 @@ LEGISLATION_URLS = {
             },
             {
                 "filename": "CAMA_2020.pdf",
-                "url": "https://nipc.gov.ng/wp-content/uploads/2020/09/CAMA-2020.pdf"
+                "url": "https://www.cac.gov.ng/wp-content/uploads/2020/12/CAMA-NOTE-BOOK-FULL-VERSION.pdf"
             }
         ]
     },
@@ -36,7 +40,7 @@ LEGISLATION_URLS = {
         "en": [
             {
                 "filename": "Law_regulating_labour_2018.pdf",
-                "url": "https://www.risa.rw/fileadmin/user_upload/laws/itegeko_ry_umurimo.pdf"
+                "url": "https://www.ilo.org/dyn/natlex/docs/ELECTRONIC/109391/135706/F-835698380/RWA109391%20Eng.pdf"
             }
         ]
     }

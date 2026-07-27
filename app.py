@@ -1,10 +1,10 @@
 import streamlit as st
-import requests
 import json
 import os
 import re
 import sqlite3
 from rag_engine import BM25Retriever, SENTENCE_TRANSFORMERS_AVAILABLE
+import orchestration
 
 # 1. Cybersecurity Input Sanitizer
 def sanitize_input(user_query: str) -> str:
@@ -261,86 +261,60 @@ with col_chat:
             st.session_state.messages.append({"role": "user", "content": sanitized_query})
             st.rerun()
 
-# 3. Logic Execution (Post rerun to ensure user bubble renders instantly)
+# 3. Orchestrated Pipeline (Post rerun to ensure user bubble renders instantly)
 if st.session_state.messages and st.session_state.messages[-1]["role"] == "user":
     last_query = st.session_state.messages[-1]["content"]
-    
-    # 4. RAG Retrieval with Filters applied
-    with st.spinner("Searching local law guidelines..."):
-        hits = retriever.retrieve(
-            last_query, 
-            top_k=3, 
-            mode=retrieval_mode,
-            country_filter=selected_country,
-            language_filter=selected_language
-        )
-    
-    # Display matched articles in the retrieval column
+
+    # Build conversation history for the orchestration layer
+    # (exclude the just-added user message — it's passed as user_message)
+    history = [
+        {"role": m["role"], "content": m["content"]}
+        for m in st.session_state.messages[:-1]
+    ]
+
+    with st.spinner("Analysing your situation..."):
+        try:
+            result = orchestration.answer(
+                user_message=last_query,
+                country=selected_country,
+                language=selected_language,
+                conversation_history=history,
+                max_tokens=max_tokens,
+                temperature=temperature,
+            )
+        except Exception as e:
+            result = {
+                "response": f"❌ Server error: {e}. Make sure llama-server is running.",
+                "sources": [],
+                "legal_domain": "unknown",
+                "core_issue": last_query,
+                "urgency": False,
+                "needs_clarification": False,
+                "clarification_question": None,
+                "extraction_succeeded": False,
+            }
+
+    # Display matched laws / sources in the retrieval column
     with col_retrieval:
-        st.markdown("<h3 style='font-family: Outfit, sans-serif; font-weight:600; color:#c9d1d9;'>🔍 Matched Laws & Clauses</h3>", unsafe_allow_html=True)
-        if not hits:
-            st.markdown("<div class='glass-card'>No documents indexed yet or no matches found. Add legal text files to 'data/' and re-index.</div>", unsafe_allow_html=True)
+        st.markdown("<h3 style='font-family: Outfit, sans-serif; font-weight:600; color:#c9d1d9;'>🔍 Legal Issue Identified</h3>", unsafe_allow_html=True)
+        if result.get("core_issue"):
+            st.markdown(f"<div class='glass-card'><strong>Domain:</strong> {result['legal_domain'].title()}<br><strong>Issue extracted:</strong> {result['core_issue']}</div>", unsafe_allow_html=True)
+
+        st.markdown("<h3 style='font-family: Outfit, sans-serif; font-weight:600; color:#c9d1d9; margin-top:1rem;'>📑 Matched Laws &amp; Clauses</h3>", unsafe_allow_html=True)
+        if not result["sources"]:
+            st.markdown("<div class='glass-card'>No matching provisions found in the current database.</div>", unsafe_allow_html=True)
         else:
-            for i, hit in enumerate(hits):
+            for hit in result["sources"]:
+                score_pct = min(100, int(hit["score"] * 100 / 30))  # normalise BM25
                 st.markdown(f"""
                     <div class="glass-card">
                         <strong>Source:</strong> {hit['source']}<br>
-                        <strong>Relevance Score:</strong> {hit['score']}<br>
-                        <p style="margin-top: 0.5rem; font-size: 0.9rem; color:#8b949e;">{hit['content']}</p>
+                        <strong>Country:</strong> {hit.get('country', 'Global')}<br>
+                        <strong>Relevance:</strong> {hit['score']:.1f}
+                        <p style="margin-top:0.5rem;font-size:0.9rem;color:#8b949e;">{hit['content'][:300]}...</p>
                     </div>
                 """, unsafe_allow_html=True)
 
-    # Assemble contextual LLM Prompt
-    context_str = ""
-    if hits:
-        context_str = "\n".join([f"[Source: {h['source']} — Country: {h.get('country', 'Global')}] {h['content']}" for h in hits])
-    
-    # Dynamic target language instruction based on active UI selections
-    lang_inst = f"Summarize and respond in the language code '{selected_language}' if it is not 'All'." if selected_language != "All" else "Provide your final summary in English, and optionally a secondary summary in a local language (e.g. Swahili or Yoruba) if it helps context."
-
-    # Standard System instructions for containment (Cybersecurity)
-    system_prompt = (
-        "You are Rights Navigator, a comprehensive and expert offline legal compliance assistant for Africa. "
-        "Your task is to provide detailed, concrete, and comprehensive answers to the user query "
-        "based ONLY on the provided legal contexts below. "
-        "Do NOT use short forms, brief summaries, or sentence fragments. Instead, write full, professional legal "
-        "explanations. When answering, follow this exact structure to ensure completeness:\n"
-        "1. GENERAL RULE: State the general legal rule directly answering the query, citing the specific Law name and Article/Section if available in the context.\n"
-        "2. DETAILED REQUIREMENTS & PROCEDURES: Enumerate all specific conditions, steps, or documents required as specified in the context.\n"
-        "3. EXCEPTIONS & ADDITIONAL DETAILS: List any exceptions, penalties, or additional related provisions mentioned in the context.\n"
-        "4. LEGAL CONSEQUENCES: Explain the implications or final outcome of the procedure.\n\n"
-        "Use complete, formal sentences and make the response highly detailed. "
-        "If the context does not contain information directly relevant to the question (for example, if the query is about "
-        "labour/termination rights but the context only contains company registration/shares/directors rules), "
-        "you MUST state: 'I don't have reliable information on this in my current knowledge base. My database currently covers: "
-        "Kenyan labour law, Nigerian labour/CAMA laws, and Rwandan companies/corporate laws.' "
-        "Do not invent facts or make up laws. "
-        f"{lang_inst}\n\n"
-        f"CONTEXT:\n{context_str}"
-    )
-
-    # Call local llama-server API
-    headers = {"Content-Type": "application/json"}
-    payload = {
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": last_query}
-        ],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "stream": False
-    }
-
-    try:
-        with st.spinner("Navigator is typing..."):
-            response = requests.post(llama_server_url, headers=headers, json=payload, timeout=30)
-            if response.status_code == 200:
-                answer = response.json()["choices"][0]["message"]["content"]
-            else:
-                answer = f"Error: llama-server returned code {response.status_code}. Make sure your llama-server process is running."
-    except Exception as e:
-        answer = f"Error connecting to llama-server: {str(e)}. Please check if your server is running at {llama_server_url}."
-
-    # Store bot message
-    st.session_state.messages.append({"role": "assistant", "content": answer})
+    # Append the orchestration answer
+    st.session_state.messages.append({"role": "assistant", "content": result["response"]})
     st.rerun()

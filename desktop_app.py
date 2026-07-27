@@ -48,6 +48,7 @@ ctk.set_default_color_theme("blue")
 # RAG Retriever Integration (using real rag_engine.py)
 # ─────────────────────────────────────────────────────────────────────────────
 from rag_engine import BM25Retriever
+import orchestration
 
 # Instantiate the real RAG engine retriever using our DB path
 RETRIEVER = BM25Retriever(db_path=str(DB_PATH))
@@ -274,14 +275,47 @@ class RightsNavigatorApp(ctk.CTk):
         self.chat.add_info_bubble("⏹ Generation stopped by user.")
 
     def _generate(self, query: str):
-        # 1. RAG
-        chunks  = retrieve(query, self.settings["top_k"], self.country)
+        # 1. Situation extraction — convert narrative/question to a precise legal issue
+        history_for_extraction = self.chat_history[:-1]  # exclude the user turn just added
+        try:
+            extracted = orchestration.extract_situation(query, history_for_extraction)
+        except Exception:
+            extracted = {
+                "legal_domain":           "unknown",
+                "core_legal_issue":       query,
+                "urgency_detected":       False,
+                "needs_clarification":    False,
+                "clarification_question": None,
+            }
+
+        # If the model needs clarification before it can help, short-circuit
+        if extracted.get("needs_clarification") and extracted.get("clarification_question"):
+            clarification = extracted["clarification_question"]
+            self.chat_history.append({"role": "assistant", "content": clarification})
+            self.export_log.append(("assistant", clarification, []))
+            def show_clarification():
+                lbl, col = self.chat.add_streaming_bubble()
+                lbl.configure(text=clarification)
+                self.chat.append_citations(col, [])
+                self.input_bar.set_enabled(True)
+                self.input_bar.focus()
+                self.is_generating = False
+            self.after(0, show_clarification)
+            return
+
+        core_issue = extracted.get("core_legal_issue") or query
+        urgency    = bool(extracted.get("urgency_detected", False))
+
+        # 2. RAG — retrieve on extracted issue, not the raw query
+        chunks  = retrieve(core_issue, self.settings["top_k"], self.country)
         context = build_context(chunks)
 
-        # 2. Build prompt manually using tiny-aya special turn tokens
+        # 3. Build prompt using tiny-aya special turn tokens
         sys_msg = SYSTEM_PROMPT
+        if urgency:
+            sys_msg = "⚠️ URGENCY DETECTED — the user may need to act immediately.\n\n" + sys_msg
         if context:
-            sys_msg += f"\n\nRELEVANT LEGAL CONTEXT:\n{context}"
+            sys_msg += f"\n\nRELEVANT LEGAL CONTEXT (retrieved for issue: '{core_issue}'):\n{context}"
         
         prompt_parts = [f"<|START_OF_TURN_TOKEN|><|SYSTEM_TOKEN|>{sys_msg}<|END_OF_TURN_TOKEN|>"]
         for turn in self.chat_history[:-1][-6:]:
@@ -295,7 +329,7 @@ class RightsNavigatorApp(ctk.CTk):
         prompt_parts.append("<|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>")
         prompt = "".join(prompt_parts)
 
-        # 3. Streaming bubble
+        # 4. Streaming bubble
         result = [None, None]
         ready  = threading.Event()
         def make():
@@ -306,7 +340,7 @@ class RightsNavigatorApp(ctk.CTk):
         ready.wait()
         lbl, col = result
 
-        # 4. POST to llama-server /completion with stream: True
+        # 5. POST to llama-server /completion with stream: True
         payload = json.dumps({
             "prompt":         prompt,
             "n_predict":      self.settings["max_tokens"],
@@ -352,7 +386,7 @@ class RightsNavigatorApp(ctk.CTk):
             full = full.strip() + "\n\n⏹ [Generation stopped by user]"
             self.after(0, lambda text_val=full: lbl.configure(text=text_val))
 
-        # 5. Finalise
+        # 6. Finalise
         self.chat_history.append({"role": "assistant", "content": full})
         self.export_log.append(("assistant", full, chunks))
 

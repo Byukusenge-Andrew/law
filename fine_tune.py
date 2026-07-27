@@ -25,7 +25,7 @@ def parse_args():
                         default=os.environ.get("DATA_PATH", "data/train_data.jsonl"))
     parser.add_argument("--output_dir",  type=str,
                         default=os.environ.get("OUTPUT_DIR", "./output/rights_navigator_adapter"))
-    parser.add_argument("--epochs",      type=int,   default=1)
+    parser.add_argument("--epochs",      type=int,   default=3)
     parser.add_argument("--batch_size",  type=int,   default=2)
     parser.add_argument("--lr",          type=float, default=2e-4)
     return parser.parse_args()
@@ -98,7 +98,7 @@ def main():
     # 4. LoRA adapters
     print("Attaching LoRA adapters...")
     model = get_peft_model(model, LoraConfig(
-        r=16, lora_alpha=32,
+        r=32, lora_alpha=64,
         target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],
         lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
     ))
@@ -158,16 +158,28 @@ def main():
     print("\n" + "="*55)
     print(" NEXT: Merge weights and convert to GGUF")
     print("="*55)
-    print("  python -c \"")
-    print("  import torch; from peft import PeftModel")
-    print("  from transformers import AutoModelForCausalLM, AutoTokenizer")
-    print(f"  base = AutoModelForCausalLM.from_pretrained('{args.base_model}', torch_dtype=torch.float16, device_map='auto')")
-    print(f"  tok  = AutoTokenizer.from_pretrained('{args.base_model}')")
-    print(f"  merged = PeftModel.from_pretrained(base, '{args.output_dir}').merge_and_unload()")
-    print("  merged.save_pretrained('./output/merged_model')")
-    print("  tok.save_pretrained('./output/merged_model')")
-    print("  \"")
-    print("  python llama.cpp/convert_hf_to_gguf.py ./output/merged_model --outfile model/rights-navigator-q4_k_m.gguf")
+    print("  See merge_convert_quantize.py for the full pipeline. Summary:")
+    print("")
+    print("  1. Merge LoRA adapter into base model (use dtype=, not torch_dtype=):")
+    print(f"     base = AutoModelForCausalLM.from_pretrained('{args.base_model}',")
+    print("                dtype=torch.float16, device_map={'': 'cuda'},")
+    print("                trust_remote_code=True, low_cpu_mem_usage=True)")
+    print(f"     merged = PeftModel.from_pretrained(base, '{args.output_dir}').merge_and_unload()")
+    print("     merged.save_pretrained('./output/merged_model', max_shard_size='1GB')")
+    print("")
+    print("  2. Patch llama.cpp's tokenizer recognition BEFORE converting —")
+    print("     Tiny Aya's tokenizer hash isn't registered upstream yet.")
+    print("     conversion/base.py needs a 'command-r' pre-tokenizer mapping")
+    print("     added for chkhsh 89377a9f52591931c0fe65a2096be15bb578e5f211dc1dc2298a92dbede010bb")
+    print("     (see merge_convert_quantize.py's patch step — auto-detects indentation).")
+    print("")
+    print("  3. Convert to GGUF (f16 intermediate, NOT yet quantized):")
+    print("     python llama.cpp/convert_hf_to_gguf.py ./output/merged_model \\")
+    print("            --outfile rights-navigator-f16.gguf --outtype f16")
+    print("")
+    print("  4. Quantize to Q4_K_M (requires llama-quantize binary — build with cmake):")
+    print("     ./llama.cpp/build/bin/llama-quantize \\")
+    print("            rights-navigator-f16.gguf model/rights-navigator-q4_k_m.gguf Q4_K_M")
     print("="*55 + "\n")
 
 

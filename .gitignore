@@ -2,6 +2,7 @@
 model/
 *.gguf
 *.dll
+*.pdf
 
 # Environment / secrets — NEVER commit
 .env

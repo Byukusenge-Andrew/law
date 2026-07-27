@@ -107,6 +107,16 @@ SEED_EXAMPLES = [
     },
     {
         "country": "Rwanda",
+        "question": "What is the deadline for filing or disclosing annual accounts in Rwanda?",
+        "answer": (
+            "Under Article 88 of Law N° 007/2021 governing companies in Rwanda, the Board of Directors must "
+            "disclose annual accounts, auditor's report, and directors' report within specific time limits: "
+            "1° Within seven (7) months of the company's accounting reference date for a private company; "
+            "2° Within four (4) months of the company's accounting reference date for a public company."
+        )
+    },
+    {
+        "country": "Rwanda",
         "question": "Can a Board of Directors authorize dividends to some shareholders but not others?",
         "answer": (
             "No. Under Article 70 of Law N° 007/2021, the Board of Directors cannot authorise dividends: "
@@ -179,6 +189,15 @@ SEED_EXAMPLES = [
             "Failure to provide a written contract results in a fine not exceeding fifty thousand shillings (KSh 50,000). "
             "Kwa Kiswahili: Kila mwajiri lazima ampe kila mfanyakazi mkataba wa maandishi wa huduma ndani ya miezi miwili "
             "tangu kuanza kazi. Kukosa kutoa mkataba kutasababisha faini isiyozidi shilingi elfu hamsini."
+        )
+    },
+    {
+        "country": "Kenya",
+        "question": "What are the rules regarding redundancy termination in Kenya?",
+        "answer": (
+            "Under Section 40 of the Kenya Employment Act 2007, an employer shall not terminate a contract of service on "
+            "account of redundancy unless: 1° The trade union and local labour officer are notified at least one month prior; "
+            "2° Due regard is given to seniority, skill, and reliability; 3° Severance pay of not less than 15 days pay per completed year of service is paid."
         )
     },
     {

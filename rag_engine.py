@@ -124,7 +124,32 @@ class BM25Retriever:
             cursor.execute("DELETE FROM metadata")
             conn.commit()
 
-    def index_document(self, filepath, chunk_size_words=150, overlap_words=30, 
+    LEGAL_SYNONYMS = {
+        "deadline": ["time limit", "time limits", "within", "igihe ntarengwa", "délai"],
+        "deadlines": ["time limit", "time limits", "within", "igihe ntarengwa"],
+        "filing": ["disclosure", "delivered", "disclosed", "submit", "furnish", "file"],
+        "file": ["disclosure", "delivered", "disclosed", "submit", "furnish", "filing"],
+        "termination": ["dismissal", "dismissed", "redundancy", "severance", "notice"],
+        "terminate": ["dismiss", "dismissed", "redundancy", "severance"],
+        "employee": ["worker", "staff", "labor", "labour", "mfanyakazi"],
+        "employer": ["company", "master", "mwajiri"],
+        "annual accounts": ["financial statements", "accounts", "annual return", "balance sheet"],
+        "director": ["board of directors", "administrateur"],
+        "directors": ["board of directors", "administrateurs"],
+        "register": ["registration", "incorporation", "incorporate"],
+    }
+
+    def _expand_query(self, query: str) -> str:
+        """Expand user query with legal synonyms for improved precision."""
+        tokens = self._tokenize(query)
+        expanded = list(tokens)
+        query_lower = query.lower()
+        for term, syns in self.LEGAL_SYNONYMS.items():
+            if term in query_lower or any(t in tokens for t in term.split()):
+                expanded.extend(syns)
+        return " ".join(expanded)
+
+    def index_document(self, filepath, chunk_size_words=350, overlap_words=75, 
                        index_embeddings=False, country="Global", language="en"):
         """Read a text or PDF file, chunk it, embed it (optional), and index it with metadata tags."""
         if not os.path.exists(filepath):
@@ -226,7 +251,8 @@ class BM25Retriever:
         Query the SQLite index applying Country and Language SQL filters.
         Modes: 'bm25', 'semantic', 'hybrid'
         """
-        query_tokens = self._tokenize(query)
+        query_expanded = self._expand_query(query)
+        query_tokens = self._tokenize(query_expanded)
         if not query_tokens and mode != "semantic":
             return []
 
