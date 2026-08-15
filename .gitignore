@@ -19,3 +19,12 @@ __pycache__/
 .DS_Store
 llama-server.exe
 scratch/termination_chunks.txt
+
+.aicontext/
+data/train_data.jsonl
+data/legal_texts/sample_act.txt
+a.md
+AGENTS.md
+model_improvement_guide.md
+REPORT.md
+test_rw.pdf

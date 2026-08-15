@@ -17,10 +17,10 @@ load_dotenv()
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Fine-tune tiny-aya-earth with QLoRA SFT.")
+    parser = argparse.ArgumentParser(description="Fine-tune Qwen3-4B with QLoRA SFT.")
     # Env vars are the defaults; CLI args override them
     parser.add_argument("--base_model",  type=str,
-                        default=os.environ.get("BASE_MODEL", "CohereLabs/tiny-aya-earth"))
+                        default=os.environ.get("BASE_MODEL", "Qwen/Qwen3-4B"))
     parser.add_argument("--data_path",   type=str,
                         default=os.environ.get("DATA_PATH", "data/train_data.jsonl"))
     parser.add_argument("--output_dir",  type=str,
@@ -31,7 +31,7 @@ def parse_args():
     return parser.parse_args()
 
 
-RESPONSE_TEMPLATE = "<|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>"
+RESPONSE_TEMPLATE = "<|im_start|>assistant\n"
 
 
 def split_prompt_completion(example):

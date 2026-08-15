@@ -99,14 +99,19 @@ def generate_qa_pairs(filepath):
                     "You answer questions accurately based on local African laws, citing the specific sections."
                 )
 
-                # Assemble into Cohere Chat format
+                # Assemble into Qwen Chat format
                 text_format = (
-                    f"<|START_OF_TURN_TOKEN|><|SYSTEM_TOKEN|>{sys_inst}<|END_OF_TURN_TOKEN|>"
-                    f"<|START_OF_TURN_TOKEN|><|USER_TOKEN|>{question}<|END_OF_TURN_TOKEN|>"
-                    f"<|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>{answer}<|END_OF_TURN_TOKEN|>"
+                    f"<|im_start|>system\n{sys_inst}<|im_end|>\n"
+                    f"<|im_start|>user\n{question}<|im_end|>\n"
+                    f"<|im_start|>assistant\n{answer}<|im_end|>"
                 )
                 
-                qa_pairs.append({"text": text_format})
+                qa_pairs.append({
+                    "system": sys_inst,
+                    "instruction": question,
+                    "output": answer,
+                    "text": text_format
+                })
 
     return qa_pairs
 

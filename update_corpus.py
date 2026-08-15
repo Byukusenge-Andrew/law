@@ -233,6 +233,9 @@ def generate_training_data(retriever, output_path="data/train_data.jsonl"):
     # A good clause sentence starts with a capital letter and ends with a period
     GOOD_SENTENCE = re.compile(r"^[A-Z\u00C0-\u017E\u0041-\u005A\d].*[.!]$")
 
+    # Pattern for corrupted PDF OCR text (e.g. repeated '6' characters replacing spaces or font glyphs)
+    CORRUPT_OCR_PATTERN = re.compile(r"6{3,}|(\b6\b\s*){3,}|[a-zA-Z]6[a-zA-Z]|6\([0-9]+\)6|6[A-Za-z]+6")
+
     # Seed the output with hand-crafted high-quality examples first
     qa_pairs = []
     seen_answers = set()
@@ -245,11 +248,17 @@ def generate_training_data(retriever, output_path="data/train_data.jsonl"):
         country = seed["country"]
         sys_inst = sys_template.format(country=country)
         text_format = (
-            f"<|START_OF_TURN_TOKEN|><|SYSTEM_TOKEN|>{sys_inst}<|END_OF_TURN_TOKEN|>"
-            f"<|START_OF_TURN_TOKEN|><|USER_TOKEN|>{seed['question']}<|END_OF_TURN_TOKEN|>"
-            f"<|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>{seed['answer']}<|END_OF_TURN_TOKEN|>"
+            f"<|im_start|>system\n{sys_inst}<|im_end|>\n"
+            f"<|im_start|>user\n{seed['question']}<|im_end|>\n"
+            f"<|im_start|>assistant\n{seed['answer']}<|im_end|>"
         )
-        qa_pairs.append({"text": text_format})
+        qa_pairs.append({
+            "country": country,
+            "system": sys_inst,
+            "instruction": seed['question'],
+            "output": seed['answer'],
+            "text": text_format
+        })
         seen_answers.add(seed["answer"][:80])
 
     # Now auto-generate additional pairs from clean DB chunks
@@ -284,6 +293,10 @@ def generate_training_data(retriever, output_path="data/train_data.jsonl"):
         if TOC_BLOCKLIST.search(content[:300]):
             continue
 
+        # Skip chunks with heavy PDF OCR corruption
+        if CORRUPT_OCR_PATTERN.search(content):
+            continue
+
         # Only keep English content for training (model is multilingual already)
         if language not in ("en",):
             continue
@@ -298,8 +311,8 @@ def generate_training_data(retriever, output_path="data/train_data.jsonl"):
             if len(words) < 15 or not GOOD_SENTENCE.match(sentence):
                 continue
 
-            # Skip if it contains too many non-English article-list patterns
-            if TOC_BLOCKLIST.search(sentence):
+            # Skip if it contains too many non-English article-list patterns or OCR corruption
+            if TOC_BLOCKLIST.search(sentence) or CORRUPT_OCR_PATTERN.search(sentence):
                 continue
 
             # Deduplicate by first 80 chars
@@ -338,17 +351,36 @@ def generate_training_data(retriever, output_path="data/train_data.jsonl"):
             sys_inst = sys_template.format(country=country)
 
             text_format = (
-                f"<|START_OF_TURN_TOKEN|><|SYSTEM_TOKEN|>{sys_inst}<|END_OF_TURN_TOKEN|>"
-                f"<|START_OF_TURN_TOKEN|><|USER_TOKEN|>{question}<|END_OF_TURN_TOKEN|>"
-                f"<|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>{answer}<|END_OF_TURN_TOKEN|>"
+                f"<|im_start|>system\n{sys_inst}<|im_end|>\n"
+                f"<|im_start|>user\n{question}<|im_end|>\n"
+                f"<|im_start|>assistant\n{answer}<|im_end|>"
             )
-            qa_pairs.append({"text": text_format})
+            qa_pairs.append({
+                "country": country,
+                "system": sys_inst,
+                "instruction": question,
+                "output": answer,
+                "text": text_format
+            })
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    
+    # Save JSONL
     with open(output_path, "w", encoding="utf-8") as f:
         for pair in qa_pairs:
             f.write(json.dumps(pair, ensure_ascii=False) + "\n")
-    print(f"Compiled {len(qa_pairs)} quality-filtered training pairs to {output_path} "
+
+    # Save JSON (both in root and data/ directories)
+    json_path = "training.json"
+    data_json_path = os.path.join(os.path.dirname(output_path), "training.json")
+    
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(qa_pairs, f, indent=2, ensure_ascii=False)
+        
+    with open(data_json_path, "w", encoding="utf-8") as f:
+        json.dump(qa_pairs, f, indent=2, ensure_ascii=False)
+
+    print(f"Compiled {len(qa_pairs)} quality-filtered training pairs to {output_path}, {json_path}, and {data_json_path} "
           f"({len(SEED_EXAMPLES)} hand-crafted seeds + {len(qa_pairs)-len(SEED_EXAMPLES)} auto-generated)")
 
 
