@@ -5,7 +5,7 @@
 set -e
 
 MODEL_DIR="model"
-MODEL_FILE="tiny-aya-global-q4_k_m.gguf"
+MODEL_FILE="rights-navigator-q4_k_m.gguf"
 MODEL_PATH="$MODEL_DIR/$MODEL_FILE"
 DOWNLOAD_URL="https://huggingface.co/CohereLabs/tiny-aya-global-GGUF/resolve/main/tiny-aya-global-q4_k_m.gguf"
 

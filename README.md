@@ -155,12 +155,13 @@ pip install -r requirements.txt
 
 ### 2. Model Weights Setup
 
-The application uses **Cohere `tiny-aya-global` (3.35B)** quantized to **GGUF `Q4_K_M`** (~2.14 GB).
+The application uses **Cohere `tiny-aya-global` (3.35B)** fine-tuned on African statutory data and quantized to **GGUF `Q4_K_M`** (~2.14 GB).
 
 Download the model file and place it in the `model/` directory:
 
-- **Download URL:** [tiny-aya-global-q4_k_m.gguf on Hugging Face](https://huggingface.co/CohereLabs/tiny-aya-global-GGUF/resolve/main/tiny-aya-global-q4_k_m.gguf)
-- **Target File Path:** `model/rights-navigator-q4_k_m.gguf`
+- **Trained Model Weights (Google Drive):** [Download `rights-navigator-q4_k_m.gguf`](https://drive.google.com/file/d/1EOzR-8KOoKiV6hDJWNQ0oMUsJDuMUiA1/view?usp=drive_link)
+- **Base Model Weights (Hugging Face):** [tiny-aya-global-q4_k_m.gguf](https://huggingface.co/CohereLabs/tiny-aya-global-GGUF/resolve/main/tiny-aya-global-q4_k_m.gguf)
+- **Target Local Path:** `model/rights-navigator-q4_k_m.gguf`
 
 *Alternatively, run `download_model.sh` (Linux/macOS) or let `build.bat` automatically download it on Windows.*
 

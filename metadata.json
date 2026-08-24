@@ -1,16 +1,18 @@
 {
-  "team_id": "your-team-id",
+  "team_id": "rights-navigator-team",
   "domain": "corporate_enterprise",
   "language_scope": [
     "en",
-    "sw"
+    "sw",
+    "fr",
+    "rw"
   ],
   "african_alpha_claim": true,
   "budget_laptop_claim": true,
   "submitter": {
-    "name": "your-name",
-    "email": "your-email@domain.com",
-    "github_handle": "your-github"
+    "name": "Andrew Byukusenge",
+    "email": "andrebyukusenge9@gmail.com",
+    "github_handle": "Byukusenge-Andrew"
   },
   "cross_disciplinary_pairing": {
     "discipline": "law",
@@ -32,7 +34,8 @@
     "runtime": "llama.cpp",
     "quantization": "GGUF Q4_K_M",
     "parameters_estimate": "3.3B",
-    "packaging": "binary_bundle"
+    "packaging": "binary_bundle",
+    "download_url": "https://drive.google.com/file/d/1EOzR-8KOoKiV6hDJWNQ0oMUsJDuMUiA1/view?usp=drive_link"
   },
   "_runtime": {
     "model_path": "model/rights-navigator-q4_k_m.gguf"
