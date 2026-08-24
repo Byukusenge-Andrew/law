@@ -28,3 +28,5 @@ AGENTS.md
 model_improvement_guide.md
 REPORT.md
 test_rw.pdf
+dist/
+build/

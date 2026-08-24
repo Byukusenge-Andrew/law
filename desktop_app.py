@@ -20,6 +20,7 @@ import datetime
 import threading
 import urllib.request
 import urllib.error
+import sys
 from pathlib import Path
 from tkinter import messagebox
 
@@ -32,7 +33,11 @@ from ui.components.input_bar import InputBar
 from ui.components.dialogs   import SettingsDialog, QuickQuestionsPanel
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-BASE_DIR   = Path(__file__).parent
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys.executable).parent
+else:
+    BASE_DIR = Path(__file__).parent
+
 MODEL_PATH = BASE_DIR / "model" / "rights-navigator-q4_k_m.gguf"
 DB_PATH    = BASE_DIR / "data"  / "legal_kb.db"
 EXPORT_DIR = BASE_DIR / "exports"
@@ -107,9 +112,19 @@ class RightsNavigatorApp(ctk.CTk):
         self.chat_history   = []             # [{role, content}, …]
         self.export_log     = []             # (role, text, citations)
         self.settings       = DEFAULT_SETTINGS.copy()
+        self.server_proc    = None
 
+        self.protocol("WM_DELETE_WINDOW", self._on_close)
         self._build_layout()
         threading.Thread(target=self._load_model, daemon=True).start()
+
+    def _on_close(self):
+        if getattr(self, "server_proc", None):
+            try:
+                self.server_proc.terminate()
+            except Exception:
+                pass
+        self.destroy()
 
     # ─── Layout ───────────────────────────────────────────────────────────────
     def _build_layout(self):
@@ -175,12 +190,46 @@ class RightsNavigatorApp(ctk.CTk):
     def _load_model(self):
         """Poll llama-server /health until it responds, then mark as ready."""
         import time
+        import subprocess
+
         def upd(msg, color=C["txt2"]):
             self.after(0, lambda: self.sidebar.set_status(msg, color))
 
-        upd("⏳ Waiting for llama-server…\n(start_server.bat)", C["orange"])
+        upd("⏳ Connecting to model…", C["orange"])
 
         health_url = SERVER_URL.replace("/completion", "/health")
+
+        # Try to connect first
+        server_detected = False
+        try:
+            with urllib.request.urlopen(health_url, timeout=2) as resp:
+                data = json.loads(resp.read().decode())
+                if data.get("status") in ("ok", "loading model"):
+                    server_detected = True
+        except Exception:
+            pass
+
+        # If not already running, auto-launch llama-server.exe if available
+        if not server_detected:
+            llama_exe = BASE_DIR / "llama-server.exe"
+            if llama_exe.exists() and MODEL_PATH.exists():
+                try:
+                    upd("⏳ Starting local llama-server…", C["orange"])
+                    creation_flag = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+                    self.server_proc = subprocess.Popen(
+                        [
+                            str(llama_exe),
+                            "--model", str(MODEL_PATH),
+                            "--port", "8080",
+                            "--ctx-size", "4096",
+                            "--threads", "4",
+                            "--host", "127.0.0.1"
+                        ],
+                        cwd=str(BASE_DIR),
+                        creationflags=creation_flag
+                    )
+                except Exception:
+                    pass
 
         for _ in range(90):          # wait up to 90 s
             try:

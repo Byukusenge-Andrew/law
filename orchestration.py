@@ -24,7 +24,18 @@ import re
 import urllib.request
 from rag_engine import BM25Retriever
 
+import os
+import sys
+from pathlib import Path
+
 # ── Config ────────────────────────────────────────────────────────────────────
+if getattr(sys, "frozen", False):
+    _BASE_DIR = Path(sys.executable).parent
+else:
+    _BASE_DIR = Path(__file__).parent
+
+_DB_PATH = _BASE_DIR / "data" / "legal_kb.db"
+
 LLAMA_SERVER_URL    = "http://localhost:8080/v1/chat/completions"
 SIMILARITY_THRESHOLD = 1.0      # BM25 score: below this = "I don't have this" fallback
 MAX_HISTORY_TURNS   = 6         # keep last 6 turns in context
@@ -48,7 +59,8 @@ _retriever = None
 def _get_retriever() -> BM25Retriever:
     global _retriever
     if _retriever is None:
-        _retriever = BM25Retriever()
+        db_p = str(_DB_PATH) if _DB_PATH.exists() else "data/legal_kb.db"
+        _retriever = BM25Retriever(db_path=db_p)
     return _retriever
 
 
