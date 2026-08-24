@@ -1,0 +1,525 @@
+Law on governing of Agrochemicals
+Source: https://rwandalii.org/akn/rw/act/law/2012/30/eng@2012-09-10
+
+Skip to document content
+Rwanda
+Law on governing of Agrochemicals
+Law 30 of 2012
+Published in Official Gazette 37 on 10 September 2012
+Assented to on 1 August 2012
+Commenced on 10 September 2012
+[This is the version of this document from 10 September 2012.]
+We, KAGAME Paul,
+President of the Republic;
+THE PARLIAMENT HAS ADOPTED AND WE SANCTION, PROMULGATE THE FOLLOWING LAW AND ORDER IT BE PUBLISHED IN THE OFFICIAL
+GAZETTE
+OF THE REPUBLIC OF RWANDA
+THE PARLIAMENT:
+The Chamber of Deputies, in its session of 13 February 2012;
+Pursuant to the Constitution of the Republic of Rwanda of 04 June 2003 as amended to date, especially in Articles 49, 62, 66, 67, 90, 92, 93, 108, 118 and 201;
+Pursuant to the Stockholm Convention on persistent organic pollutants (POPs) of May 22
+nd
+, 2001 as ratified by the Presidential Order n° 78/01 of 08/07/2002;
+Pursuant to the Rotterdam Convention on the prior informed consent procedure for certain hazardous chemicals and pesticides in International Trade, signed in Rotterdam on 10 September 1998 and in New York from 12 September 1998 to 10 September 1999 as ratified by the Presidential Order no 28/01 of 24/08/2003;
+Pursuant to Organic Law n° 04/2005 of 08/04/2005 determining the modalities of protection, conservation and promotion of environment in Rwanda;
+Pursuant to Law n° 43/2006 of 05/10/2006 determining the responsibilities, organization and functioning of the Rwanda Bureau of Standards (RBS);
+Pursuant to Law n° 38/2010 of 25/11/2010 establishing Rwanda Agriculture Board (RAB) and determining its responsibilities, organisation and functioning;
+Pursuant to Law n° 39/2010 of 25/11/2010 establishing National Agricultural Export Development Board (NAEB) and determining its responsibilities, organisation and functioning;
+ADOPTS:
+Chapter One
+General provisions
+Article One – Purpose of this Law
+This Law governs the manufacturing, importing, distribution, use, storage, sale and disposal and burial of agrochemicals for the protection of human and animal health and the
+environment
+, to avoid injury and contamination which may result from their use.
+Article 2 – Definitions of terms
+For the purpose of this Law, the following terms shall have the following meanings:
+1°
+advisory council
+: a committee which establishes instructions for the use of agrochemicals and advises the
+registrar of agrochemicals
+;
+2°
+code of good agricultural practices
+: document containing the general or specific requirements for safe use and handling of agrochemicals in accordance with the provisions of this Law;
+3°
+environment
+: biodiversity system including plants, humankind, animals as well as water, air and land put to their use;
+4°
+agrochemical residues
+: the quantity of residues in terms of
+active ingredient
+which is present in food stuffs to which an
+agrochemical
+product was applied;
+5°
+label
+: written or graphic matter accompanying a
+pesticide
+providing instructions on its use;
+6°
+provisional registration certificate
+: a provisional use permit for an
+agrochemical
+before it is allowed to definitely be used;
+7°
+agrochemical
+: a chemical product or
+pesticide
+used in agriculture, which is formulated and packaged in a manner that is authorized in Rwanda and which is allowed to be sold;
+8°
+personal protective equipment
+: clothes, materials or devices that provide protection from
+pesticide
+exposure during its manufacture and use;
+9°
+maximum residue limit MRL
+: the maximum concentration of a residue that is legally permitted or recognized as acceptable in or on a food or agricultural commodity or animal feedstuff;
+10°
+pictogram
+: a symbol that conveys a message without words;
+11°
+active ingredient
+: the biologically active part of the chemical present in the
+agrochemical
+formulation
+;
+12°
+inert ingredient
+: inactive ingredient present in
+agrochemical
+formulation
+;
+13°
+good agricultural practice
+: an approach consisting of using agrochemicals in a specified and authorized manner, following the requirements that ensure the agrochemicals residues are reduced to the very minimum level;
+14°
+pest
+: any species which destroys a plant, a plant product, an animal or a human being;
+15°
+common name of a pesticide
+: the name assigned to an
+agrochemical
+active ingredient
+by the International Standards Organization, or by National standards authority to be used as a generic name;
+16°
+trade name
+: a name identifying an
+agrochemical
+written on its package, registered and promoted by the product maker; the trade name is protected by the national laws and it is used to distinguish between such an
+agrochemical
+and another with similar
+active ingredient
+;
+17°
+manufacture an agrochemical
+: a combination of active and non-active ingredients to produce an
+agrochemical
+including its production and packaging processes;
+18°
+labelling
+: affixing on a
+pesticide
+a symbol or written description to provide explanations on how such product is used;
+19°
+formulation
+: the combination of various ingredients designed to render the product useful and effective for the purpose of obtaining an
+agrochemical
+product;
+20°
+Minister
+: Minister in charge of agriculture and animal husbandry;
+21°
+inspection
+: a recognised process for regulating the utilization of agrochemicals;
+22°
+equivalence
+: the capability of registration systems in different countries to meet the same standards and objectives;
+23°
+accreditation
+: the process whereby the relevant authority approves the sale and use of an
+agrochemical
+following the evaluation of comprehensive scientific data demonstrating that the product is effective for the purposes intended and not hazardous to human, plant, animal health and to the
+environment
+;
+24°
+prohibited pesticide
+: a
+pesticide
+for which all registered use has been prohibited by final government regulatory action, or for which request for
+accreditation
+has not been granted or for which
+accreditation
+has been withdrawn or cancelled for health and environmental reasons;
+25°
+plant and animal growth regulator
+: a substance or mixture of substances intended to accelerate or retard the rate of growth or rate of maturation in a plant or an animal;
+26°
+defoliant
+: a substance or mixture of substances intended to cause the leaves or foliage to drop from a plant;
+27°
+pesticide
+: any substance or mixture of substances intended for preventing, destroying or controlling any
+pest
+, unwanted species which is harmful to the health of an animal, a plant or to an animal or plant related product. The term also applies to a substance or a mixture of substances that exert an influence on the growth or maturation of a plant or an animal;
+28°
+general use agrochemical
+: a registered
+agrochemical
+and which has no any other restrictions for use;
+29°
+restricted-use agrochemical
+: a substance which is only used as indicated and whose usage is effected by those authorized to do so, following its negative impact;
+30°
+severely restricted agrochemical
+: substance whose application has been prohibited by the Government, but which put to use once again under specific conditions;
+31°
+desiccant
+: a substance or mixture of substances intended to artificially accelerate the drying of plant tissues;
+32°
+registrar of agrochemicals
+: an officer in charge of drawing and managing a list of agrochemicals;
+33°
+authorised user
+: any person certified according to the provisions of this law as having skills and capabilities to efficiently apply pesticides or supervise the application of such pesticides by others under his/her direction.
+Chapter II
+Establishment of Advisory Council and appointment of the Registrar of Agrochemicals
+Article 3 – Establishment of Advisory Council and its responsibilities
+There is hereby established an Advisory Council.
+Members of the Advisory Council as well as their responsibilities shall be determined by a Prime
+Minister
+’s Order.
+Article 4 – Regulations with regard to agrochemicals
+The
+Minister
+shall, after advice by the Advisory Council, determine by way of Order, regulations governing agrochemicals.
+Article 5 – Registrar of agrochemicals
+An Order by the
+Minister
+shall appoint the
+registrar of agrochemicals
+and determine his/her responsibilities.
+The
+registrar of agrochemicals
+shall be one of the inspectors referred to in Article 7 of this Law.
+Article 6 – Agrochemicals registration fee
+Agrochemicals shall be registered upon depositing in the public treasury a registration fee determined by a Ministerial Order.
+A receipt for payment of such a fee shall be produced when registering agrochemicals.
+Chapter III
+Powers and responsibilities of agrochemicals inspector
+Article 7 – Appointment of agrochemicals inspectors
+Inspection of agrochemicals shall be carried out by Inspectors appointed by a Ministerial Order which also determines there responsibilities and powers.
+Article 8 – Collaboration with Custom Officers
+Every customs officer shall have the duty to assist in the enforcement of this Law and regulations thereunder, and to prevent the importation into Rwanda of any
+agrochemical
+where such importation is contrary to the provisions of this Law.
+The
+registrar of agrochemicals
+shall provide the Customs officers with a list of all registered agrochemicals.
+Chapter IV
+Authorized
+agrochemical
+products
+Article 9 – Imported and registered agrochemicals
+No person shall own, use, possess, import, manufacture, advertise, distribute or sell an
+agrochemical
+unless they comply with the provisions of this Law.
+Article 10 – Transit agrochemicals
+Where agrochemicals are not authorized in Rwanda, the transit of such agrochemicals shall be granted by the
+registrar of agrochemicals
+if he/she is sure that such agrochemicals will be legally accepted in the country of destination.
+Article 11 – Agrochemicals registry
+The
+registrar of agrochemicals
+shall prepare and keep the agrochemicals register. Such register shall bear the name of every authorized manufactured
+agrochemical
+that is their
+trade name
+and composition with particular attention to
+active ingredient
+, their category or classification and the nature of the licenses thereof.
+All the data provided by the applicant shall be personal and shall only be recorded in the agrochemicals register.
+An Ministerial Order shall determine secret or non-secret data which are not indicated in the agrochemicals register.
+Article 12 – Agrochemical registration
+An application for authorization of an
+agrochemical
+shall be made to the registrar in writing and accompanied by:
+1°
+a receipt for the prescribed fee;
+2°
+documents providing information on the properties of an
+agrochemical
+;
+3°
+samples and materials;
+4°
+samples of labels, pictograms and packaging procedures.
+Article 13 – Examination of applications for authorization
+Upon receipt of an application for authorization, the Advisory Council shall review the documents containing the data and certify whether an
+agrochemical
+subject to application for authorization is in good condition and can be used, basing upon the following:
+1°
+active ingredient
+and other mixture;
+2°
+mixing, packaging and
+labelling
+;
+3°
+its intended use to and the existing regulations thereto related;
+4°
+negative impact which may result from the following:
+a)
+human and other living organisms’ poisoning;
+b)
+cancer and paralysis;
+c)
+harmful to the health of living beings and to the
+environment
+;
+d)
+agrochemical residues
+which result into food and
+environment
+poisoning.
+While examining the request for authorization, the Advisory Council shall also check:
+1°
+check whether there is no link between Rwanda and any other country which has already accepted the
+agrochemical
+being subject to the request;
+2°
+request for an assessment of the already registered
+agrochemical
+or for supplementary information.
+The
+registrar of agrochemicals
+may, upon authorization by the Advisory Council, register, refuse to register, defer decision making to require further information or may grant
+provisional registration certificate
+.
+After the examination referred to in Paragraph One and 2 of this Article by the Advisory Council, the
+registrar of agrochemicals
+shall implement the decisions that are taken.
+Article 14 – Registration certificate
+When the
+registrar of agrochemicals
+registers an
+agrochemical
+, he/she shall issue to the applicant a registration certificate accompanied by:
+1°
+documents concerning the importation, manufacture,
+labelling
+, advertising, distribution, sale and use of an
+agrochemical
+to ensure its effectiveness and utilization in Rwanda;
+2°
+documents indicating the classification of a given
+agrochemical
+as follows:
+a)
+general use agrochemical
+;
+b)
+restricted use
+agrochemical
+with specified conditions of use;
+c)
+severely restricted agrochemical
+is only used by authorised applicators under the close supervision of the
+registrar of agrochemicals
+;
+A certificate shall be valid for a period of three (3) years except in the case of a
+provisional registration certificate
+that shall only be valid for six (6) months.
+A certificate may be renewed by the
+registrar of agrochemicals
+on submission of an application for renewal in the prescribed form, if the Advisory Council is satisfied that the
+agrochemical
+remains effective and suitable for use in Rwanda.
+Article 15 – Modification and cancellation of the registration certificate of an
+agrochemical
+After realizing that the concerned
+agrochemical
+does no longer comply with terms and conditions of its use in Rwanda while the certificate is still valid, the registrar shall prepare an immediate report thereon to the Advisory Council which may take one of the following decisions:
+1°
+to modify the conditions for the use of such an
+agrochemical
+;
+2°
+to cancel the certificate as long as such an
+agrochemical
+is no longer effective nor suitable.
+Article 16 – Publication of the list of registered agrochemicals and list of prohibited agrochemicals
+Any
+agrochemical
+for which the registration certificate has been refused or cancelled or for which the registration certificate has been withdrawn upon request by the manufacturer or his/her legal representative, shall be recorded in a list of agrochemicals that are prohibited in the country.
+A Ministerial Order shall publish the list of registered agrochemicals and the list of prohibited agrochemicals.
+Chapter VI
+License and certificate of agrochemicals use
+Article 17 – Granting license
+No person shall manufacture, import, export, sell, offer for sale, supply, store for purposes of sale, transport or exhibit anything in connection with agrochemicals unless he/she is licensed to do so.
+No person shall manufacture, import, export, sell, offer for sale, supply, store for purposes of sale, transport, exhibit anything in connection with agrochemicals that are prohibited, obsolete or expired.
+No person shall neither dispose of or burry an
+agrochemical
+unless he/she is authorized to do so.
+A Ministerial Order shall specify modalities for implementing the provisions of the Paragraph 3 of this Article. It shall also specify persons with the powers to do so.
+Article 18 – Use of a
+restricted-use agrochemical
+No person shall buy, use, dispose of or touch a
+restricted-use agrochemical
+unless he/she is granted by the
+registrar of agrochemicals
+an authorization certifying his/her capacity attesting his/her ability to handle such an
+agrochemical
+.
+Article 19 – Selling restricted-use agrochemicals
+Any dealer in restricted-use agrochemicals shall:
+1°
+ask the customer to exhibit the certificate ascertaining his/her ability to use them;
+2°
+maintain a register for agrochemicals being sold and exhibit it to the
+inspection
+at any time during business hours.
+Article 20 – Authorization for selling agrochemicals
+Any person willing to sell agrochemicals shall have to apply for an authorization to do so.
+A Ministerial Order shall specify the requirements for the sale referred to in Paragraph One of this Article.
+Article 21 – Suspension of a certificate for restricted-use agrochemicals
+When the conditions contained in the certificate relating to agrochemicals are not complied with, the
+registrar of agrochemicals
+may, where necessary and for the purpose of protecting human health and
+environment
+, suspend in writing the certificate for a period not exceeding twenty-one (21) days. He/she shall notify the decision to the Advisory Council.
+Should the reasons which prompted the certificate suspension persist, the
+registrar of agrochemicals
+shall request the Advisory council to withdraw definitely the certificate from the defaulting holder.
+Chapter VII
+Agrochemical post-registration control and supervision
+Article 22 – Agrochemical post-registration control and supervision
+Under the guidance of the
+registrar of agrochemicals
+, inspectors shall control and supervise all that has to do with agrochemicals in order to make sure:
+1°
+the conditions for the use of agrochemicals are complied with;
+2°
+the
+agrochemical
+storage and exhibition conditions are complied with;
+3°
+negative impact and other types of effects of agrochemicals are communicated to the Advisory Council so as to improve procedures of registering or refusing agrochemicals.
+Inspection may be carried out upon request by the customer or on the inspector’s initiative should there be any conditions that are not complied with.
+Article 23 – Importation or exportation of agrochemicals
+No
+agrochemical
+shall be imported or exported except in legally accepted ways.
+Any person who imports or exports an
+agrochemical
+shall produce to the competent inspector the documents relating to such an
+agrochemical
+.
+Article 24 – Storage of agrochemicals
+No person shall be allowed to store an
+agrochemical
+in anywhere:
+An
+agrochemical
+shall be stored:
+1°
+in a relevant locked room displaying a notice specifying that the
+agrochemical
+is stored therein and prohibiting access to unauthorised persons;
+2°
+in an area that does not allow the
+agrochemical
+to be exposed to direct sunlight;
+3°
+in a leak-proof container;
+4°
+at a level of at least 45 centimetres above the ground level.
+No person shall neither be allowed to:
+1°
+store or sell an
+agrochemical
+in an area in which food or animal feed is stored or prepared for consumption;
+2°
+store an
+agrochemical
+in a room.
+Article 25 – Transport of agrochemicals
+No person shall transport any
+agrochemical
+in a vehicle transporting people, other living beings or transporting food or animal feed.
+Article 26 – Protection against accidental spillage of agrochemicals
+No person shall mix or pour any
+agrochemical
+on an open ground within nine (9) metres of a watercourse or lake.
+Any person who carries or uses any
+agrochemical
+shall take precautions to prevent its spillage. In case of
+agrochemical
+spillage, the person carrying or using it shall report such spillage to the nearest administrative authority within twenty-four (24) hours for appropriate measures.
+Article 27 – Labelling and packaging agrochemicals
+No person shall sell, offer for sale or supply any
+agrochemical
+unless it is labelled in accordance with agrochemicals
+labelling
+regulations.
+Agrochemical labels shall conform to international standards.
+Article 28 – Seizing and analyzing agrochemicals
+Whenever an inspector believes, on reasonable grounds, that an
+agrochemical
+, its composition or quality do not conform to the conditions of the registration certificate, he/she may seize some samples for analysis purposes.
+The inspector may seize and keep the agrochemicals if he/she has reason to believe that their composition and quality don’t conform to standards indicated in the certificate of registration.
+Whenever an inspector notices that a condition of agrochemicals use prescribed in the registration certificate has been contravened such that any food or other agricultural product has residues exceeding the prescribed maximum residue limits, he/she shall seize such agrochemicals for analysis.
+Such seizure shall be subject to a statement which is submitted to the
+registrar of agrochemicals
+with copy to the owner.
+Article 29 – Decisions on seized agrochemicals
+After analysis, the inspector of agrochemicals may take one of the following decisions:
+1°
+if the analysis reveals that the samples seized comply with the legal requirements, he/she shall cancel seizure decision within fourteen (14) days;
+2°
+if the analysis reveals that the agrochemicals seized do not comply with the legal requirement, the decision for seizure shall remain valid for a period not exceeding six (6) months;
+3°
+if the analysis reveals that the agrochemicals seized irreversibly do not comply with the legal requirements, the inspector of agrochemicals shall take the decision of disposing them in accordance with the relevant regulations.
+If agrochemicals seized prove to be harmful to human or animal health, the
+registrar of agrochemicals
+shall request the Advisory Council to meet for immediate action.
+Expenses incurred on examining or disposing of agrochemicals seized shall be boom by the owner.
+Article 30 – Examination of agrochemicals and their residues
+The Advisory Council shall designate legal or natural persons to examine the quality of agrochemicals and their residues whether in soil, in food or other agricultural products in order to enforce and improve controls.
+Relations between the
+registrar of agrochemicals
+and legal or natural examiners shall be defined by the Advisory council.
+The certificate that the examiner submits to the
+registrar of agrochemicals
+shall state that he/she has analysed or examined an
+agrochemical
+or its residues and indicate also the results of examination and be considered as a
+prima facie
+evidence when it comes to criminal proceedings.
+Article 31 – Claiming against the decision referred under articles 29 and 30 of this Law
+Any person aggrieved by the decision referred to in Articles 29 and 30 of this Law may submit his/her appeal to the
+Minister
+within thirty (30) days; in case the person is not satisfied with the decision taken by the
+Minister
+, the matter shall be referred to the competent court.
+Article 32 – Authorization to import unregistered agrochemicals
+The
+Minister
+may, in the general public interest or for research purposes, authorize the importation of an unregistered
+agrochemical
+and specify the quantity to be imported.
+Article 33 – Defective or spoiled agrochemicals
+Where a purchaser buys defective or spoiled agrochemicals and has not yet used them, such a person shall be refunded his/her money by the seller and all expenses incurred on disposing of such agrochemicals shall be borne by the seller.
+If it is established that such agrochemicals have been used, the seller shall bear all expenses resulting from the negative impact of such agrochemicals’ use.
+Chapter VI
+Miscellaneous and final provisions
+Article 34 – Contravening the provisions of this Law
+Any person contravening the provisions of this Law shall be punished in accordance with the Organic Law governing the Penal Code.
+Article 35 – Drafting, consideration and adoption of this Law
+This Law was drafted in English, considered and adopted in Kinyarwanda.
+Article 36 – Repealing provision
+All prior legal provisions contrary to this Law are hereby repealed.
+Article 37 – Commencement
+This Law shall come into force on the date of its publication in the Official
+Gazette
+of the Republic of Rwanda.

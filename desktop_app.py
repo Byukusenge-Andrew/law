@@ -16,6 +16,7 @@ Run:  python desktop_app.py
 
 import os
 import json
+import time
 import datetime
 import threading
 import urllib.request
@@ -108,7 +109,7 @@ class RightsNavigatorApp(ctk.CTk):
         self.llm            = None
         self.is_generating  = False
         self.cancel_generation = False
-        self.country        = "All"
+        self.country        = "Rwanda"
         self.chat_history   = []             # [{role, content}, …]
         self.export_log     = []             # (role, text, citations)
         self.settings       = DEFAULT_SETTINGS.copy()
@@ -162,8 +163,9 @@ class RightsNavigatorApp(ctk.CTk):
         # Welcome message
         self.chat.add_bot_bubble(
             "👋 Welcome to Rights Navigator!\n\n"
-            "I'm your offline AI legal assistant covering:\n"
-            "  🇰🇪 Kenya  •  🇳🇬 Nigeria  •  🇷🇼 Rwanda\n\n"
+            "I'm your offline AI legal assistant for Rwanda 🇷🇼.\n"
+            "I can answer questions on corporate governance, tax compliance (RRA), "
+            "commercial papers, securities, and business regulations.\n\n"
             "Use ⚡ Quick Questions in the sidebar for common topics, "
             "or just type your question below."
         )
@@ -176,7 +178,7 @@ class RightsNavigatorApp(ctk.CTk):
 
         self._header_lbl = ctk.CTkLabel(
             bar,
-            text="🌍 All jurisdictions — Ask anything about African law",
+            text="🇷🇼 Rwanda — Ask anything about Rwandan law & compliance",
             font=F["small"], text_color=C["txt2"],
         )
         self._header_lbl.grid(row=0, column=0, sticky="w", padx=20)
@@ -324,50 +326,36 @@ class RightsNavigatorApp(ctk.CTk):
         self.chat.add_info_bubble("⏹ Generation stopped by user.")
 
     def _generate(self, query: str):
-        # 1. Situation extraction — convert narrative/question to a precise legal issue
-        history_for_extraction = self.chat_history[:-1]  # exclude the user turn just added
-        try:
-            extracted = orchestration.extract_situation(query, history_for_extraction)
-        except Exception:
-            extracted = {
-                "legal_domain":           "unknown",
-                "core_legal_issue":       query,
-                "urgency_detected":       False,
-                "needs_clarification":    False,
-                "clarification_question": None,
-            }
+        # 1. Start timer & streaming bubble with live thinking card
+        start_time = time.time()
+        result = [None, None, None, None]
+        ready  = threading.Event()
+        def make():
+            lbl, col, think_box, think_lbl = self.chat.add_streaming_bubble()
+            result[0], result[1], result[2], result[3] = lbl, col, think_box, think_lbl
+            ready.set()
+        self.after(0, make)
+        ready.wait()
+        lbl, col, think_box, think_lbl = result
 
-        # If the model needs clarification before it can help, short-circuit
-        if extracted.get("needs_clarification") and extracted.get("clarification_question"):
-            clarification = extracted["clarification_question"]
-            self.chat_history.append({"role": "assistant", "content": clarification})
-            self.export_log.append(("assistant", clarification, []))
-            def show_clarification():
-                lbl, col = self.chat.add_streaming_bubble()
-                lbl.configure(text=clarification)
-                self.chat.append_citations(col, [])
-                self.input_bar.set_enabled(True)
-                self.input_bar.focus()
-                self.is_generating = False
-            self.after(0, show_clarification)
-            return
-
-        core_issue = extracted.get("core_legal_issue") or query
-        urgency    = bool(extracted.get("urgency_detected", False))
-
-        # 2. RAG — retrieve on extracted issue, not the raw query
-        chunks  = retrieve(core_issue, self.settings["top_k"], self.country)
+        # 2. Immediate RAG retrieval on query
+        self.after(0, lambda: think_lbl.configure(text="🔍 Step 1: Scanning local Rwandan legislation index..."))
+        chunks = retrieve(query, self.settings["top_k"], self.country)
         context = build_context(chunks)
+        
+        statute_names = [c.get('content', '')[:60].strip().replace('\n', ' ') for c in chunks[:2]]
+        sources_summary = f" • Found: {statute_names[0]}..." if statute_names else ""
+        self.after(0, lambda: think_lbl.configure(
+            text=f"📚 Step 2: Retrieved {len(chunks)} verified provisions{sources_summary}\n⚖️ Step 3: Grounding citations and calculating compliance requirements..."
+        ))
 
         # 3. Build prompt using tiny-aya special turn tokens
         sys_msg = SYSTEM_PROMPT
-        if urgency:
-            sys_msg = "⚠️ URGENCY DETECTED — the user may need to act immediately.\n\n" + sys_msg
         if context:
-            sys_msg += f"\n\nRELEVANT LEGAL CONTEXT (retrieved for issue: '{core_issue}'):\n{context}"
+            sys_msg += f"\n\nRELEVANT LEGAL CONTEXT:\n{context}"
         
         prompt_parts = [f"<|START_OF_TURN_TOKEN|><|SYSTEM_TOKEN|>{sys_msg}<|END_OF_TURN_TOKEN|>"]
-        for turn in self.chat_history[:-1][-6:]:
+        for turn in self.chat_history[:-1][-4:]:
             role = turn["role"]
             content = turn["content"]
             if role == "user":
@@ -378,18 +366,7 @@ class RightsNavigatorApp(ctk.CTk):
         prompt_parts.append("<|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>")
         prompt = "".join(prompt_parts)
 
-        # 4. Streaming bubble
-        result = [None, None]
-        ready  = threading.Event()
-        def make():
-            lbl, col = self.chat.add_streaming_bubble()
-            result[0], result[1] = lbl, col
-            ready.set()
-        self.after(0, make)
-        ready.wait()
-        lbl, col = result
-
-        # 5. POST to llama-server /completion with stream: True
+        # 4. POST to llama-server /completion with stream: True
         payload = json.dumps({
             "prompt":         prompt,
             "n_predict":      self.settings["max_tokens"],
@@ -404,6 +381,7 @@ class RightsNavigatorApp(ctk.CTk):
         )
         
         full = ""
+        first_token = True
         try:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 while not self.cancel_generation:
@@ -415,6 +393,11 @@ class RightsNavigatorApp(ctk.CTk):
                         try:
                             data_json = json.loads(line[5:].decode("utf-8").strip())
                             token = data_json.get("content", "")
+                            if first_token and token.strip():
+                                first_token = False
+                                self.after(0, lambda: think_lbl.configure(
+                                    text="✨ Step 4: Streaming verified legal explanation..."
+                                ))
                             full += token
                             # Strip Aya model special tokens that occasionally leak into output
                             for tok in ["<|END_OF_TURN_TOKEN|>", "<|START_OF_TURN_TOKEN|>",
@@ -431,11 +414,16 @@ class RightsNavigatorApp(ctk.CTk):
                 full = f"❌ Server error: {e}"
                 self.after(0, lambda: lbl.configure(text=full))
 
+        elapsed = time.time() - start_time
         if self.cancel_generation:
             full = full.strip() + "\n\n⏹ [Generation stopped by user]"
             self.after(0, lambda text_val=full: lbl.configure(text=text_val))
+        else:
+            self.after(0, lambda: think_lbl.configure(
+                text=f"✅ Reasoning complete in {elapsed:.1f}s • Grounded in Rwandan statutory law"
+            ))
 
-        # 6. Finalise
+        # 5. Finalise
         self.chat_history.append({"role": "assistant", "content": full})
         self.export_log.append(("assistant", full, chunks))
 

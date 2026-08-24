@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1.0",
+  "profiler_version": "adtc-profiler 0.1.0",
+  "submission": {
+    "team_id": "rights-navigator-team",
+    "domain": "corporate_enterprise",
+    "language_scope": [
+      "en",
+      "sw"
+    ],
+    "african_alpha_claim": true,
+    "budget_laptop_claim": true,
+    "submitter": {
+      "name": "Andrew Byukusenge",
+      "email": "andrebyukusenge9@gmail.com",
+      "github_handle": "Byukusenge-Andrew"
+    },
+    "cross_disciplinary_pairing": {
+      "discipline": "law",
+      "load_bearing": true,
+      "description": "Rights Navigator: A local, offline legal compliance and rights navigator using RAG to translate and interpret local labor laws and corporate registration guidelines for SMEs."
+    },
+    "test_prompts": [
+      {
+        "prompt_id": "tp_001",
+        "prompt": "What are the core labor rights and maximum working hour limits for employees under standard African regional guidelines?"
+      },
+      {
+        "prompt_id": "tp_002",
+        "prompt": "Provide a compliance checklist for a local SME seeking to register and operate a corporate entity, outlining essential tax and labor governance requirements."
+      }
+    ],
+    "model": {
+      "name": "rights-navigator-q4_k_m",
+      "runtime": "llama.cpp",
+      "quantization": "GGUF Q4_K_M",
+      "parameters_estimate": "3.3B",
+      "packaging": "binary_bundle"
+    }
+  },
+  "environment": {
+    "measured_on": "participant_laptop",
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "ram_gb": 15.7,
+    "gpu": "none",
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "throughput": {
+    "tokens_per_second_generation": 4.94,
+    "first_token_latency_ms": 23078.55,
+    "prompt_tokens": 512,
+    "generated_tokens": 128
+  },
+  "memory": {
+    "peak_rss_mb": 3569.23,
+    "steady_state_rss_mb": 3408.33,
+    "peak_vms_mb": 2007.98
+  },
+  "accuracy": [],
+  "cpu_thermal": {
+    "cpu_percent_p99": 100.0,
+    "core_temp_c_peak": null,
+    "throttled": false
+  },
+  "reproducibility": {
+    "git_commit_sha": "7b2ba79ebb7d",
+    "docker_image_digest": "unknown",
+    "random_seed": 42
+  },
+  "model_info": {
+    "params_count": 3349227520,
+    "context_length": 8192,
+    "architecture": "cohere2",
+    "claimed_params_estimate": "3.3B",
+    "params_match": true
+  }
+}

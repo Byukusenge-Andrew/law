@@ -48,9 +48,9 @@ SUPPORTED_DOMAINS = [
 ]
 
 CORPUS_SCOPE = (
-    "Kenyan labour law (Employment Act 2007), "
-    "Nigerian labour law (Labour Act 2004), "
-    "Rwandan company & corporate law (Law N° 007/2021 and amendments Law N° 019/2023)."
+    "Rwandan corporate law (Law N° 007/2021 & Law N° 019/2023), "
+    "Rwanda Revenue Authority tax procedures & regulations, and "
+    "Capital Market Authority codes and guidelines."
 )
 
 # Shared retriever instance (reused across calls)
@@ -200,7 +200,7 @@ def _generate_answer(
 # ── Main orchestration function ───────────────────────────────────────────────
 def answer(
     user_message: str,
-    country: str = "All",
+    country: str = "Rwanda",
     language: str = "All",
     conversation_history: list = None,
     max_tokens: int = DEFAULT_MAX_TOKENS,
@@ -278,9 +278,10 @@ def answer(
                 f"{'in ' + country if country != 'All' else ''} in my current knowledge base.\n\n"
                 f"My database currently covers: **{CORPUS_SCOPE}**\n\n"
                 f"For reliable information I'd recommend:\n"
-                f"- [Rwanda Official Gazette](https://www.gazettes.gov.rw) for Rwandan statutes\n"
-                f"- [Kenya Law](https://kenyalaw.org) for Kenyan legislation\n"
-                f"- A qualified lawyer for your specific situation\n\n"
+                f"- [RwandaLII](https://rwandalii.org) for Rwandan legislation\n"
+                f"- [Rwanda Official Gazette](https://www.gazettes.gov.rw) for Rwandan gazettes\n"
+                f"- [Rwanda Revenue Authority](https://www.rra.gov.rw) for tax procedures\n"
+                f"- A qualified lawyer in Rwanda for your specific situation\n\n"
                 f"*This is general information, not legal advice.*"
             ),
             "sources":                [],

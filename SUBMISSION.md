@@ -59,8 +59,8 @@ $$\text{IDF}(q_i) = \ln\left(\frac{N - n(q_i) + 0.5}{n(q_i) + 0.5} + 1\right)$$
 ### 3. Multilingual Model Core and Quantization
 We integrated Cohere's **`tiny-aya-global` (3.35B)** model, quantized to `Q4_K_M` via `llama.cpp` / `llama-server`. This model provides strong representations for African languages (Swahili, Yoruba, Hausa, Igbo, Zulu, Amharic, Kinyarwanda) while maintaining high inference speeds on multi-core consumer CPUs.
 
-### 4. Synthetic Instruction Dataset Generator (`build_dataset.py`)
-An automated heuristic pipeline parses raw statutory texts into multi-turn, structured Q&A instruction pairs formatted for QLoRA fine-tuning with PEFT and PyTorch.
+### 4. Domain-Specific Fine-Tuning on Rwandan Statutes (`train_data_combined.jsonl`)
+We fine-tuned the model using QLoRA / PEFT on **`train_data_combined.jsonl`**, a curated dataset of **982 structured legal instruction pairs** ($1.73\text{ MB}$) synthesized directly from official **Rwandan statutory legislation and regulatory codes** (sourced from RwandaLII, the Official Gazette of Rwanda, the Rwanda Revenue Authority, and the Capital Market Authority). This dataset equips the model with specialized knowledge in Rwandan corporate governance, tax procedures (PAYE, VAT), labor standards, and commercial dispute resolution with strict citation guardrails.
 
 ---
 

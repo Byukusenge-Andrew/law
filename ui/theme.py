@@ -37,17 +37,14 @@ F = {
 
 # ── Country metadata ──────────────────────────────────────────────────────────
 COUNTRY_FLAGS = {
-    "All":     "🌍",
-    "Kenya":   "🇰🇪",
-    "Nigeria": "🇳🇬",
     "Rwanda":  "🇷🇼",
 }
 
 # ── System prompt ─────────────────────────────────────────────────────────────
 SYSTEM_PROMPT = (
-    "You are Rights Navigator, a comprehensive and expert offline legal compliance assistant for Africa. "
+    "You are Rights Navigator, a comprehensive and expert offline legal compliance assistant for Rwanda. "
     "Your goal is to provide detailed, concrete, and comprehensive answers to legal and compliance questions "
-    "based on local African laws (Kenya, Nigeria, Rwanda). "
+    "based on Rwandan laws (corporate governance, tax procedures, labor standards, commercial securities). "
     "Do NOT use short forms, brief summaries, or sentence fragments. Instead, write full, professional legal "
     "explanations. When answering, follow this exact structure to ensure completeness:\n"
     "1. GENERAL RULE: State the general legal rule directly answering the query, citing the specific Law name and Article/Section if available in the context.\n"
@@ -56,41 +53,40 @@ SYSTEM_PROMPT = (
     "4. LEGAL CONSEQUENCES: Explain the implications or final outcome of the procedure.\n\n"
     "Use complete, formal sentences and make the response highly detailed. If legal context is provided, ground your answer in it.\n"
     "CRITICAL: If the question is outside the loaded laws, or if the provided RELEVANT LEGAL CONTEXT is empty or "
-    "does not directly address the query topic (for example, if the query is about labour/termination rights but "
-    "the context only contains company registration/shares/directors rules), you MUST state: "
+    "does not directly address the query topic, you MUST state: "
     "'I don't have reliable information on this in my current knowledge base. My database currently covers: "
-    "Kenyan labour law, Nigerian labour/CAMA laws, and Rwandan companies/corporate laws.' "
+    "Rwandan corporate laws, tax procedures, and commercial regulations.' "
     "Do NOT make up or generalize legal rules without retrieved text."
 )
 
 # ── Quick question bank ───────────────────────────────────────────────────────
 QUICK_QUESTIONS = {
-    "🏢 Company Registration": [
+    "🏢 Company & Corporate": [
         "What are the requirements to register a private limited company in Rwanda?",
-        "How do I register a business in Kenya?",
-        "What is the process for incorporating a company in Nigeria?",
-    ],
-    "👷 Labour Rights": [
-        "What is the minimum wage in Kenya?",
-        "How must overtime be compensated under Nigerian labour law?",
-        "What are employee termination rights in Rwanda?",
-    ],
-    "📋 Compliance": [
-        "What records must a Rwandan company keep by law?",
-        "What are the penalties for failing to file annual returns in Rwanda?",
-        "What documents must employers provide to employees in Kenya?",
-    ],
-    "🏛️ Directors & Shares": [
         "What are the duties of a company director in Rwanda?",
-        "How are shares transferred in a Rwandan company?",
-        "Who qualifies as a beneficial owner in Rwanda?",
+        "Who qualifies as a beneficial owner in a Rwandan company?",
+    ],
+    "📊 Tax & RRA Compliance": [
+        "What are the conditions to be registered as a Large Taxpayer in Rwanda?",
+        "How are PAYE declarations and quarterly payments handled under RRA rules?",
+        "What is the procedure for zero-rated VAT for special persons in Rwanda?",
+    ],
+    "💼 Securities & Capital Markets": [
+        "What are the rules for issuing commercial papers in Rwanda?",
+        "What are the listing requirements for regional fixed income securities?",
+        "What governance rules apply to listed company boards in Rwanda?",
+    ],
+    "👷 Labour & Rights": [
+        "What are employee termination and notice rights in Rwanda?",
+        "What records must a Rwandan employer keep by law?",
+        "What are the rules for amicable settlement of commercial disputes?",
     ],
 }
 
 # ── Default inference settings ────────────────────────────────────────────────
 DEFAULT_SETTINGS = {
     "temperature":    0.20,   # slightly higher breaks repetition loops
-    "max_tokens":     768,    # Increased to allow for detailed, concrete answers
-    "top_k":          4,
+    "max_tokens":     380,    # Optimized for fast, complete on-device generation (~10-15s)
+    "top_k":          2,      # Top 2 most relevant statutory chunks
     "repeat_penalty": 1.15,   # penalises repeated tokens
 }

@@ -6,17 +6,25 @@ REM ============================================================
 
 SET MODEL=model\rights-navigator-q4_k_m.gguf
 SET PORT=8080
-SET CTX=4096
+SET CTX=2048
 SET THREADS=4
 
 IF NOT EXIST "%MODEL%" (
     echo.
-    echo  ERROR: Model file not found at: %MODEL%
-    echo  Please place your GGUF file at:
-    echo    %CD%\%MODEL%
+    echo  Model weights not found at: %MODEL%
+    echo  Attempting automatic download from Google Drive / Hugging Face...
     echo.
-    pause
-    exit /b 1
+    python download_weights.py
+    IF NOT EXIST "%MODEL%" (
+        echo.
+        echo  ERROR: Automated download failed.
+        echo  Please manually download the model from:
+        echo  https://drive.google.com/file/d/1EOzR-8KOoKiV6hDJWNQ0oMUsJDuMUiA1/view?usp=drive_link
+        echo  and place it at: %CD%\%MODEL%
+        echo.
+        pause
+        exit /b 1
+    )
 )
 
 echo.
@@ -35,9 +43,9 @@ echo.
 REM Try llama-server from PATH first, then common locations
 WHERE llama-server >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
-    llama-server --model %MODEL% --port %PORT% --ctx-size %CTX% --threads %THREADS% --host 0.0.0.0
+    llama-server --model %MODEL% --port %PORT% --ctx-size %CTX% --threads %THREADS% -np 1 -b 512 -ub 512 --host 0.0.0.0
 ) ELSE IF EXIST "llama-server.exe" (
-    llama-server.exe --model %MODEL% --port %PORT% --ctx-size %CTX% --threads %THREADS% --host 0.0.0.0
+    llama-server.exe --model %MODEL% --port %PORT% --ctx-size %CTX% --threads %THREADS% -np 1 -b 512 -ub 512 --host 0.0.0.0
 ) ELSE (
     echo  ERROR: llama-server.exe not found.
     echo.

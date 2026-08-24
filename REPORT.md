@@ -21,8 +21,13 @@ We selected Cohere's **`tiny-aya-global` (3.35B parameters)**.
     *   *Gemma-2-2B-it (2.6B):* Fast, but possesses restricted multilingual capability.
     *   *Aya-23-8B:* Exceeds the RAM safety margins once context window space is accounted for.
 
+### Fine-Tuning & Dataset Pipeline
+We fine-tuned the base model using QLoRA / PEFT on **`train_data_combined.jsonl`**, a curated dataset of **982 structured legal instruction pairs** ($1.73\text{ MB}$) synthesized directly from official **Rwandan statutory legislation and regulatory codes** (sourced from RwandaLII, the Official Gazette of Rwanda, the Rwanda Revenue Authority, and the Capital Market Authority).
+*   **Rwandan Law Domain Coverage:** Capital Market Corporate Governance Code, Fixed Income Securities, Commercial Papers, Tax Procedures (PAYE declarations, VAT zero-rating, Large Taxpayer conditions), and commercial dispute resolution.
+*   **Prompt Formatting:** Formatted with custom system guardrails enforcing statutory citation, plain-language translation, and legal disclaimers.
+
 ### Quantization Selection
-We chose the **`GGUF Q4_K_M`** quantization format.
+We chose the **`GGUF Q4_K_M`** quantization format for the fine-tuned weights.
 *   **Precision vs. Footprint:** `Q4_K_M` represents the optimal "sweet spot" for 4-bit precision. It uses standard 4-bit quantization for weights while utilizing 6-bit quantization for key attention tensors. This limits quality loss (perplexity increase is minimal) while shrinking the model file to **2.14 GB**.
 *   **CPU Optimization:** GGUF format allows native execution via `llama.cpp` using optimized SIMD instructions (like AVX2 or ARM Neon) depending on the laptop CPU.
 

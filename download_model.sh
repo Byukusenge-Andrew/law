@@ -16,14 +16,20 @@ echo "Checking for local model weights..."
 if [ -s "$MODEL_PATH" ]; then
     echo "Model weights found at '$MODEL_PATH'. Skipping download."
 else
-    echo "Downloading tiny-aya-global-q4_k_m.gguf (2.14 GB) from Hugging Face..."
-    if command -v curl >/dev/null 2>&1; then
+    echo "Attempting download via download_weights.py (Google Drive / Hugging Face)..."
+    if command -v python3 >/dev/null 2>&1; then
+        python3 download_weights.py
+    elif command -v python >/dev/null 2>&1; then
+        python download_weights.py
+    elif command -v curl >/dev/null 2>&1; then
+        echo "Downloading base weights from Hugging Face..."
         curl -L "$DOWNLOAD_URL" -o "$MODEL_PATH"
     elif command -v wget >/dev/null 2>&1; then
+        echo "Downloading base weights from Hugging Face..."
         wget -O "$MODEL_PATH" "$DOWNLOAD_URL"
     else
-        echo "Error: Neither curl nor wget was found on the system. Please install one of them." >&2
+        echo "Error: Python, curl, or wget is required to download model weights." >&2
         exit 1
     fi
-    echo "Download completed successfully."
+    echo "Download process completed."
 fi
